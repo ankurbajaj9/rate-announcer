@@ -93,6 +93,19 @@
     }
     .notification-control button:focus-visible { outline: 2px solid #f1f5f9; outline-offset: 2px; }
 
+    .refresh-button {
+      margin-left: auto;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #38bdf8;
+      border-radius: 0.5rem;
+      color: #f1f5f9;
+      background: #075985;
+      font: inherit;
+      cursor: pointer;
+    }
+    .refresh-button:focus-visible { outline: 2px solid #f1f5f9; outline-offset: 2px; }
+
     .section-title {
       font-size: 0.95rem;
       font-weight: 600;
@@ -226,6 +239,7 @@
 <header>
   <h1>⚡ Rate Announcer</h1>
   <span class="badge">{{ price_area }}</span>
+  <button type="button" class="refresh-button" onclick="location.reload()" aria-label="Refresh dashboard">↻ Refresh</button>
 </header>
 
 <!-- Summary cards -->
@@ -309,7 +323,7 @@
 </div>
 
 <footer>
-  Auto-refreshes every 60 s &nbsp;·&nbsp; Data: ENTSO-E / Frankfurter &nbsp;·&nbsp;
+  Data: ENTSO-E / Frankfurter &nbsp;·&nbsp;
   Generated {{ generated_at }}
 </footer>
 </main>
@@ -372,9 +386,6 @@
       }
     });
   })();
-
-  // Auto-refresh the page every 60 seconds
-  setTimeout(() => location.reload(), 60000);
 
   // Scroll the current-row into view
   const cur = document.querySelector('.current-row');

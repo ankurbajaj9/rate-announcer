@@ -88,7 +88,7 @@ def fetch_quarter_prices(target_date: date) -> tuple[Any, bool]:
     log.info("Fetching %s day-ahead prices from ENTSO-E (%s) ...", PRICE_AREA, target_date)
     attempts = 1
     delay_seconds = PRICE_FETCH_INITIAL_DELAY_SEC
-    should_retry = target_date > today
+    should_retry = target_date >= today
     while True:
         try:
             try:
@@ -112,7 +112,7 @@ def fetch_quarter_prices(target_date: date) -> tuple[Any, bool]:
             ):
                 raise
             log.warning(
-                "Day-ahead prices for %s not available yet (%s). Retrying in %d second(s) [attempt %d/%d].",
+                "Fetching day-ahead prices for %s failed (%s). Retrying in %d second(s) [attempt %d/%d].",
                 target_date,
                 exc.__class__.__name__,
                 delay_seconds,
